@@ -4,3 +4,5 @@
 *.tfvars
 !example.tfvars
 crash.log
+ProjectContext.txt
+What_you_did
