@@ -1,4 +1,4 @@
-# to find out who you're logged in as
+# to find out who you're logged in as and get back your account no.
 data "aws_caller_identity" "current" {}
 
 
