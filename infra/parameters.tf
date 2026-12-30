@@ -37,3 +37,10 @@ resource "aws_ssm_parameter" "plain_settings" {
   name  = "/journal/prod/${each.key}"
   value = each.value
 }
+
+# telling the app how to find the DB, the name, and how to log in
+resource "aws_ssm_parameter" "db_url" {
+  name  = "/journal/prod/DATABASE_URL"
+  type  = "SecureString" # store encrypted
+  value = "postgres://${aws_db_instance.journal-db.username}:${random_password.database.result}@${aws_db_instance.journal-db.address}:5432/${aws_db_instance.journal-db.db_name}?sslmode=require"
+}
